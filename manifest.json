@@ -1,0 +1,9 @@
+{
+  "name": "Life Manager",
+  "short_name": "Life Manager",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0E1116",
+  "theme_color": "#0E1116",
+  "orientation": "portrait"
+}
