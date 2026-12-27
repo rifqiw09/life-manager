@@ -2,115 +2,167 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0E1116" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Life Manager" />
-  <meta name="theme-color" content="#0E1116" />
-  <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" href="icon.png?v=2" />
-<link rel="icon" type="image/png" href="icon.png?v=2" />
   <title>Life Manager</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icon.png" />
+  <link rel="icon" type="image/png" href="icon.png" />
+
   <style>
     :root {
       --bg: #0E1116;
-      --surface-low: #12161C;
       --surface: #161B22;
-      --surface-high: #1C2129;
-      --surface-highest: #2C3138;
+      --surface-high: #1F2630;
+      --border: #252C36;
       --text: #F0F6FC;
       --muted: #8B949E;
-      --outline: #42474F;
-      --border: #21262D;
       --mint: #4ADE80;
-      --on-mint: #00210C;
+      --mint-bg: rgba(74, 222, 128, 0.14);
       --indigo: #818CF8;
-      --coral: #F87171;
-      --safe-top: env(safe-area-inset-top, 16px);
-      --safe-bottom: env(safe-area-inset-bottom, 16px);
+      --indigo-bg: rgba(129, 140, 248, 0.14);
+      --danger: #F87171;
+      --danger-bg: rgba(248, 113, 113, 0.14);
+      --warn: #FBBF24;
+      --warn-bg: rgba(251, 191, 36, 0.14);
+      --info: #60A5FA;
+      --info-bg: rgba(96, 165, 250, 0.14);
+      --orange: #FB923C;
+      --orange-bg: rgba(251, 146, 60, 0.14);
+      --radius: 18px;
     }
 
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
       -webkit-tap-highlight-color: transparent;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
     }
 
     body {
-      margin: 0;
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
+      padding: calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 96px);
       overflow-x: hidden;
-      overscroll-behavior-y: none;
     }
 
+    /* Header */
     .header {
-      padding: calc(var(--safe-top) + 12px) 20px 16px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      position: sticky;
-      top: 0;
-      background: rgba(14, 17, 22, 0.92);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      z-index: 10;
+      align-items: flex-start;
+      margin-bottom: 18px;
     }
 
     .header h1 {
-      margin: 0;
-      font-size: 22px;
+      font-size: 26px;
       font-weight: 700;
-      letter-spacing: -0.3px;
+      letter-spacing: -0.4px;
     }
 
-    .header p {
-      margin: 2px 0 0;
-      font-size: 12px;
+    .header-sub {
+      font-size: 13px;
       color: var(--muted);
+      margin-top: 2px;
     }
 
-    .header-actions { display: flex; gap: 8px; }
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
 
-    .circle-btn {
-      width: 40px;
-      height: 40px;
+    .icon-btn {
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       background: var(--surface);
       border: 1px solid var(--border);
-      color: var(--muted);
+      color: var(--text);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
     }
 
-    .circle-btn:active { background: var(--surface-high); }
+    .icon-btn:active {
+      background: var(--surface-high);
+      transform: scale(0.95);
+    }
 
-    .content {
-      padding: 0 20px calc(var(--safe-bottom) + 96px);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+    /* Bento Grid & Cards */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px;
-      transition: transform 0.1s ease;
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
     }
 
-    .card.compact { padding: 16px; }
-    .card.clickable:active { transform: scale(0.985); }
+    .bento-grid .card {
+      margin-bottom: 0;
+    }
+
+    .card.compact {
+      padding: 14px;
+    }
+
+    .card.clickable {
+      cursor: pointer;
+    }
+
+    .card.clickable:active {
+      background: var(--surface-high);
+    }
+
+    .card.done {
+      opacity: 0.72;
+    }
+
     .card.habit-done {
-      background: #0D2418;
-      border-color: rgba(74, 222, 128, 0.45);
+      background: linear-gradient(180deg, rgba(13, 36, 24, 0.9), rgba(16, 26, 22, 0.9));
+      border-color: rgba(74, 222, 128, 0.35);
     }
 
+    .card-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .card-value {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .card-value.mint { color: var(--mint); }
+    .card-value.indigo { color: var(--indigo); }
+    .card-value.danger { color: var(--danger); }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      margin: 18px 0 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Rows & Badges */
     .row {
       display: flex;
       align-items: center;
@@ -121,338 +173,78 @@
     .row-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       flex: 1;
       min-width: 0;
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
     .icon-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: var(--surface-high);
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
-    .icon-badge.sm { width: 32px; height: 32px; }
-    .icon-badge.mint { color: var(--mint); }
-    .icon-badge.mint-bg { background: rgba(74, 222, 128, 0.16); color: var(--mint); }
-    .icon-badge.indigo { color: var(--indigo); }
-    .icon-badge.coral { color: var(--coral); }
-    .icon-badge.muted { color: var(--muted); }
+    .icon-badge.mint-bg { background: var(--mint-bg); color: var(--mint); }
+    .icon-badge.indigo-bg { background: var(--indigo-bg); color: var(--indigo); }
+    .icon-badge.danger-bg { background: var(--danger-bg); color: var(--danger); }
+    .icon-badge.muted { background: var(--surface-high); color: var(--muted); }
 
-    .muted { color: var(--muted); font-size: 13px; }
-    .muted-sm { color: var(--muted); font-size: 12px; }
-    .mint { color: var(--mint); }
-    .coral { color: var(--coral); }
-    .indigo { color: var(--indigo); }
-
-    .hero-amount {
-      font-size: 32px;
-      font-weight: 700;
-      margin: 14px 0;
-      letter-spacing: -0.5px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .stat-num {
-      font-size: 28px;
-      font-weight: 700;
-      margin: 14px 0 2px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .divider {
-      height: 1px;
-      background: var(--border);
-      margin: 12px 0;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 8px;
-      background: var(--surface-high);
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 12px 0 10px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--mint), var(--indigo));
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
-
-    .check-circle {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      border: 1.5px solid var(--outline);
+    .check {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      border: 2px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      cursor: pointer;
-    }
-
-    .check-circle.checked {
-      background: var(--mint);
-      border-color: var(--mint);
-      color: var(--on-mint);
-    }
-
-    .line-through {
-      text-decoration: line-through;
-      color: var(--muted);
-    }
-
-    .ellipsis {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .note-preview {
-      margin: 6px 0 0;
-      font-size: 13px;
-      color: var(--muted);
-      display: -webkit-box;
-      -webkit-line-clamp: 4;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      white-space: pre-wrap;
-    }
-
-    .chips {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-    }
-
-    .chip {
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .chip.active {
-      background: var(--mint);
-      border-color: var(--mint);
-      color: var(--on-mint);
-      font-weight: 600;
-    }
-
-    .search-wrap { position: relative; }
-    .search-icon {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--muted);
-      pointer-events: none;
-    }
-
-    .search-box {
-      width: 100%;
-      padding: 12px 16px 12px 42px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
       font-size: 14px;
-      outline: none;
+      font-weight: 700;
+      color: #0E1116;
     }
 
-    .search-box:focus { border-color: rgba(74, 222, 128, 0.6); }
+    .check.checked {
+      background: var(--mint);
+      border-color: var(--mint);
+    }
 
-    .del-btn {
+    .muted-sm {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .del-btn, .edit-btn {
       background: transparent;
       border: none;
       color: var(--muted);
       padding: 6px;
+      border-radius: 8px;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-    }
-
-    .fab {
-      position: fixed;
-      right: 20px;
-      bottom: calc(var(--safe-bottom) + 80px);
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: var(--mint);
-      color: var(--on-mint);
-      border: none;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
-      cursor: pointer;
-      z-index: 15;
     }
 
-    .fab:active { transform: scale(0.94); }
+    .del-btn:active { background: var(--danger-bg); color: var(--danger); }
+    .edit-btn:active { background: var(--surface-high); color: var(--text); }
 
-    .bottom-nav {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      padding: 10px 8px calc(var(--safe-bottom) + 8px);
+    .card-actions {
       display: flex;
-      justify-content: space-around;
-      z-index: 20;
-    }
-
-    .nav-item {
-      display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 3px;
-      color: var(--muted);
-      font-size: 11px;
-      padding: 4px 10px;
-      border-radius: 12px;
-      background: transparent;
-      border: none;
-      cursor: pointer;
+      gap: 2px;
+      flex-shrink: 0;
     }
 
-    .nav-item.active {
-      color: var(--mint);
-      font-weight: 600;
-    }
-
-    .empty {
-      text-align: center;
-      padding: 56px 20px;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.5;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 50;
-    }
-
-    .modal-backdrop.open { display: flex; }
-
-    .modal {
-      width: 100%;
-      max-width: 380px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 22px;
-    }
-
-    .modal h2 {
-      margin: 0 0 16px;
-      font-size: 18px;
-    }
-
-    .field {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--outline);
-      background: var(--surface-low);
-      color: var(--text);
-      font-size: 16px;
-      margin-bottom: 12px;
-      outline: none;
-    }
-
-    .field:focus { border-color: var(--mint); }
-
-    textarea.field {
-      min-height: 100px;
-      resize: vertical;
-    }
-
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-      margin-top: 8px;
-    }
-
-    .btn-text {
-      padding: 10px 16px;
-      border-radius: 12px;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      padding: 10px 18px;
-      border-radius: 12px;
-      border: none;
-      background: var(--mint);
-      color: var(--on-mint);
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: calc(var(--safe-bottom) + 84px);
-      transform: translateX(-50%);
-      background: var(--surface-highest);
-      color: var(--text);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      border: 1px solid var(--border);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-      z-index: 60;
-      white-space: nowrap;
-    }
-
-    .toast.show { opacity: 1; }
-    .hidden { display: none !important; }
-
+    /* Habit Streak & 7 Dots */
     .habit-meta {
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-top: 2px;
+      margin-top: 3px;
       flex-wrap: wrap;
     }
 
@@ -464,8 +256,8 @@
       font-weight: 600;
       padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(251, 146, 60, 0.14);
-      color: #FB923C;
+      background: var(--orange-bg);
+      color: var(--orange);
     }
 
     .streak-badge.zero {
@@ -477,9 +269,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-top: 14px;
+      margin-top: 12px;
       padding-top: 12px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
     }
 
     .day-dot-wrap {
@@ -514,7 +306,7 @@
     }
 
     .day-dot.done {
-      background: rgba(74, 222, 128, 0.2);
+      background: var(--mint-bg);
       border-color: var(--mint);
       color: var(--mint);
       font-weight: 700;
@@ -524,39 +316,236 @@
       border-style: dashed;
       border-color: var(--muted);
     }
+
+    /* Priority Badges */
+    .priority-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .priority-high { background: var(--danger-bg); color: var(--danger); }
+    .priority-medium { background: var(--warn-bg); color: var(--warn); }
+    .priority-low { background: var(--info-bg); color: var(--info); }
+
+    /* Empty state */
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      padding: 40px 20px;
+      line-height: 1.6;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    /* FAB */
+    .fab {
+      position: fixed;
+      right: 20px;
+      bottom: calc(env(safe-area-inset-bottom) + 84px);
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--mint);
+      color: #0E1116;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(74, 222, 128, 0.35);
+      cursor: pointer;
+      z-index: 20;
+    }
+
+    .fab:active {
+      transform: scale(0.93);
+    }
+
+    /* Bottom Nav */
+    .nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(14, 17, 22, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 8px 6px calc(env(safe-area-inset-bottom) + 8px);
+      z-index: 30;
+    }
+
+    .nav-item {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+
+    .nav-item.active {
+      color: var(--mint);
+      font-weight: 600;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 500px;
+      background: var(--surface);
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      border-top: 1px solid var(--border);
+      padding: 20px 18px calc(env(safe-area-inset-bottom) + 20px);
+    }
+
+    .modal h2 {
+      font-size: 18px;
+      margin-bottom: 14px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      padding: 12px 14px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--mint);
+    }
+
+    .textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 13px;
+      border-radius: 12px;
+      border: none;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: var(--surface-high);
+      color: var(--text);
+    }
+
+    .btn-primary {
+      background: var(--mint);
+      color: #0E1116;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: calc(env(safe-area-inset-top) + 16px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: var(--surface-high);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
   </style>
 </head>
 <body>
 
   <header class="header">
     <div>
-      <h1 id="headerTitle">Life Manager</h1>
-      <p id="headerSubtitle">Memuat...</p>
+      <h1 id="pageTitle">Beranda</h1>
+      <div class="header-sub" id="dateSubtitle"></div>
     </div>
     <div class="header-actions">
-      <button class="circle-btn" onclick="exportBackup()" title="Export JSON" aria-label="Export JSON">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      <button class="icon-btn" onclick="exportData()" title="Export JSON" aria-label="Export">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
       </button>
-      <button class="circle-btn" onclick="document.getElementById('importInput').click()" title="Import JSON" aria-label="Import JSON">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <button class="icon-btn" onclick="triggerImport()" title="Import JSON" aria-label="Import">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
       </button>
-      <input type="file" id="importInput" accept=".json,application/json" class="hidden" onchange="importBackup(event)" />
+      <input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importData(event)" />
     </div>
   </header>
 
-  <main id="appContent" class="content"></main>
+  <main id="content"></main>
 
-  <button id="fabBtn" class="fab hidden" onclick="openAddModal()" aria-label="Tambah">
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+  <button class="fab" id="fab" onclick="openAddModal()" aria-label="Tambah">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
   </button>
 
-  <nav class="bottom-nav">
+  <nav class="nav">
     <button class="nav-item active" data-tab="home" onclick="switchTab('home')">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
       <span>Beranda</span>
     </button>
     <button class="nav-item" data-tab="tasks" onclick="switchTab('tasks')">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="9 12 11 14 15 10"/></svg>
       <span>Tugas</span>
     </button>
     <button class="nav-item" data-tab="habits" onclick="switchTab('habits')">
@@ -564,51 +553,44 @@
       <span>Habit</span>
     </button>
     <button class="nav-item" data-tab="finance" onclick="switchTab('finance')">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M16 12h2"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
       <span>Keuangan</span>
     </button>
     <button class="nav-item" data-tab="notes" onclick="switchTab('notes')">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
       <span>Catatan</span>
     </button>
   </nav>
 
-  <div id="modalBackdrop" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
-    <div class="modal" id="modalBox"></div>
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal" id="modalBody"></div>
   </div>
 
-  <div id="toast" class="toast"></div>
+  <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = 'lifemanager_obsidian_v1';
+    const STORAGE_KEY = 'life_manager_data_v1';
     let currentTab = 'home';
-    let financeFilter = 'ALL';
-    let noteSearch = '';
+    let editingTaskId = null;
 
-    const defaultData = {
-      tasks: [],
-      habits: [],
-      transactions: [],
-      notes: []
-    };
+    let db = loadData();
 
     function loadData() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(defaultData);
-        const parsed = JSON.parse(raw);
-        return {
-          tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
-          habits: Array.isArray(parsed.habits) ? parsed.habits : [],
-          transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
-          notes: Array.isArray(parsed.notes) ? parsed.notes : []
-        };
-      } catch {
-        return structuredClone(defaultData);
-      }
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
+            habits: Array.isArray(parsed.habits) ? parsed.habits : [],
+            transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
+            notes: Array.isArray(parsed.notes) ? parsed.notes : []
+          };
+        }
+      } catch (e) {}
+      return { tasks: [], habits: [], transactions: [], notes: [] };
     }
-
-    let db = loadData();
 
     function saveData() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
@@ -616,8 +598,7 @@
     }
 
     function todayKey() {
-      const d = new Date();
-      return d.toISOString().slice(0, 10);
+      return new Date().toISOString().slice(0, 10);
     }
 
     function dateKeyOffset(daysAgo = 0) {
@@ -626,6 +607,34 @@
       return d.toISOString().slice(0, 10);
     }
 
+    function formatDateIndo() {
+      return new Date().toLocaleDateString('id-ID', {
+        weekday: 'long', day: 'numeric', month: 'short', year: 'numeric'
+      });
+    }
+
+    function formatRp(n) {
+      const num = Number(n) || 0;
+      return 'Rp' + num.toLocaleString('id-ID');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    /* Habit helpers */
     function getHabitHistory(h) {
       if (Array.isArray(h.history)) return h.history;
       return h.lastDoneDate ? [h.lastDoneDate] : [];
@@ -642,190 +651,118 @@
       return streak;
     }
 
-    function getGreeting() {
-      const h = new Date().getHours();
-      if (h < 11) return 'Selamat Pagi, Rifqi!';
-      if (h < 15) return 'Selamat Siang, Rifqi!';
-      if (h < 18) return 'Selamat Sore, Rifqi!';
-      return 'Selamat Malam, Rifqi!';
+    /* Priority helpers */
+    function priorityRank(p) {
+      if (p === 'high') return 0;
+      if (p === 'low') return 2;
+      return 1;
     }
 
-    function formatDateIndo() {
-      return new Date().toLocaleDateString('id-ID', {
-        weekday: 'long', day: 'numeric', month: 'short', year: 'numeric'
-      });
+    function priorityBadgeHtml(p) {
+      const level = p || 'medium';
+      const labels = { high: 'Tinggi', medium: 'Sedang', low: 'Rendah' };
+      return `<span class="priority-badge priority-${level}">${labels[level] || 'Sedang'}</span>`;
     }
 
-    function formatRupiah(n) {
-      const abs = Math.abs(Math.round(n || 0));
-      return (n < 0 ? '-' : '') + 'Rp' + abs.toLocaleString('id-ID');
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2200);
-    }
-
+    /* Navigation */
     function switchTab(tab) {
       currentTab = tab;
       document.querySelectorAll('.nav-item').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === tab);
       });
+      const titles = {
+        home: 'Beranda',
+        tasks: 'Daftar Tugas',
+        habits: 'Habit Harian',
+        finance: 'Keuangan',
+        notes: 'Catatan'
+      };
+      document.getElementById('pageTitle').textContent = titles[tab] || 'Life Manager';
+      document.getElementById('fab').style.display = tab === 'home' ? 'none' : 'flex';
       render();
     }
 
-    function updateHeader() {
-      const titleEl = document.getElementById('headerTitle');
-      const subEl = document.getElementById('headerSubtitle');
-      const fab = document.getElementById('fabBtn');
-
-      const map = {
-        home: [getGreeting(), `${formatDateIndo()} • Offline`],
-        tasks: ['Tugas', `${db.tasks.filter(t => !t.isDone).length} tugas aktif`],
-        habits: ['Habit Harian', `${formatDateIndo()}`],
-        finance: ['Keuangan', 'Dompet Offline • Lokal'],
-        notes: ['Catatan', `${db.notes.length} catatan tersimpan`]
-      };
-
-      titleEl.textContent = map[currentTab][0];
-      subEl.textContent = map[currentTab][1];
-      fab.classList.toggle('hidden', currentTab === 'home');
-    }
-
-    function calcBalance() {
-      let income = 0, expense = 0;
-      for (const tx of db.transactions) {
-        if (tx.type === 'INCOME') income += Number(tx.amount) || 0;
-        else expense += Number(tx.amount) || 0;
-      }
-      return { income, expense, total: income - expense };
-    }
-
     function render() {
-      updateHeader();
-      const el = document.getElementById('appContent');
-      if (currentTab === 'home') el.innerHTML = renderHome();
-      else if (currentTab === 'tasks') el.innerHTML = renderTasks();
-      else if (currentTab === 'habits') el.innerHTML = renderHabits();
-      else if (currentTab === 'finance') el.innerHTML = renderFinance();
-      else if (currentTab === 'notes') el.innerHTML = renderNotes();
+      document.getElementById('dateSubtitle').textContent = formatDateIndo();
+      const content = document.getElementById('content');
+      if (currentTab === 'home') content.innerHTML = renderHome();
+      else if (currentTab === 'tasks') content.innerHTML = renderTasks();
+      else if (currentTab === 'habits') content.innerHTML = renderHabits();
+      else if (currentTab === 'finance') content.innerHTML = renderFinance();
+      else if (currentTab === 'notes') content.innerHTML = renderNotes();
     }
 
+    /* Views */
     function renderHome() {
-      const { total } = calcBalance();
-      const pendingTasks = db.tasks.filter(t => !t.isDone);
       const today = todayKey();
-      const doneHabits = db.habits.filter(h => h.lastDoneDate === today).length;
-      const totalHabits = db.habits.length;
-      const pct = totalHabits ? Math.round((doneHabits / totalHabits) * 100) : 0;
-
-      const previewTasks = pendingTasks.slice(0, 3).map(t => `
-        <div class="card compact clickable" onclick="toggleTask('${t.id}')">
-          <div class="row-left">
-            <div class="check-circle"></div>
-            <span class="ellipsis" style="font-size:14px;">${escapeHtml(t.title)}</span>
-          </div>
-        </div>
-      `).join('');
+      const pendingTasks = db.tasks.filter(t => !t.done).length;
+      const doneHabits = db.habits.filter(h => getHabitHistory(h).includes(today)).length;
+      const totalIncome = db.transactions.filter(x => x.type === 'income').reduce((a, b) => a + Number(b.amount || 0), 0);
+      const totalExpense = db.transactions.filter(x => x.type === 'expense').reduce((a, b) => a + Number(b.amount || 0), 0);
+      const balance = totalIncome - totalExpense;
 
       return `
+        <div class="bento-grid">
+          <div class="card clickable" onclick="switchTab('tasks')">
+            <div class="card-label">Tugas Belum Selesai</div>
+            <div class="card-value indigo">${pendingTasks}</div>
+          </div>
+          <div class="card clickable" onclick="switchTab('habits')">
+            <div class="card-label">Habit Hari Ini</div>
+            <div class="card-value mint">${doneHabits}/${db.habits.length}</div>
+          </div>
+        </div>
         <div class="card clickable" onclick="switchTab('finance')">
-          <div class="row">
-            <div class="row-left">
-              <div class="icon-badge mint-bg">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M16 12h2"/></svg>
-              </div>
-              <span class="muted">Total Saldo</span>
-            </div>
-            <span class="muted-sm">Detail →</span>
-          </div>
-          <div class="hero-amount">${formatRupiah(total)}</div>
-          <div class="divider"></div>
-          <div class="row">
-            <span class="muted-sm">Dompet Offline</span>
-            <span class="${total >= 0 ? 'mint' : 'coral'}" style="font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;">
-              ${total >= 0 ? '+' : ''}${formatRupiah(total)}
-            </span>
-          </div>
+          <div class="card-label">Saldo Bersih</div>
+          <div class="card-value ${balance < 0 ? 'danger' : 'mint'}">${formatRp(balance)}</div>
+          <div class="muted-sm" style="margin-top:6px;">Masuk ${formatRp(totalIncome)} • Keluar ${formatRp(totalExpense)}</div>
         </div>
-
-        <div class="grid-2">
-          <div class="card compact clickable" onclick="switchTab('tasks')">
-            <div class="row">
-              <div class="icon-badge sm indigo">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>
-              </div>
-              <span class="muted-sm">Hari ini</span>
-            </div>
-            <div class="stat-num">${pendingTasks.length}</div>
-            <div class="muted-sm">Tugas tersisa</div>
-          </div>
-
+        <div class="section-title">Akses Cepat</div>
+        <div class="bento-grid">
           <div class="card compact clickable" onclick="switchTab('notes')">
-            <div class="row">
-              <div class="icon-badge sm mint">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-              </div>
-              <span class="muted-sm">Lokal</span>
-            </div>
-            <div class="stat-num">${db.notes.length}</div>
-            <div class="muted-sm">Catatan tersimpan</div>
+            <div style="font-weight:600;font-size:15px;">Catatan</div>
+            <div class="muted-sm">${db.notes.length} tersimpan</div>
+          </div>
+          <div class="card compact clickable" onclick="switchTab('habits')">
+            <div style="font-weight:600;font-size:15px;">Cek Streak</div>
+            <div class="muted-sm">${db.habits.length} rutinitas</div>
           </div>
         </div>
-
-        <div class="card compact clickable" onclick="switchTab('habits')">
-          <div class="row">
-            <div class="row-left">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="#4ADE80"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
-              <strong style="font-size:14px;">Progres Habit Hari Ini</strong>
-            </div>
-            <span class="mint" style="font-size:12px;font-weight:600;">${doneHabits}/${totalHabits} selesai</span>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" style="width:${pct}%"></div>
-          </div>
-          <div class="muted-sm">
-            ${totalHabits === 0 ? 'Belum ada habit yang ditambahkan.' : (doneHabits === totalHabits ? 'Mantap! Semua habit hari ini selesai.' : `Sisa ${totalHabits - doneHabits} habit lagi untuk hari ini.`)}
-          </div>
-        </div>
-
-        <div class="row" style="margin-top:4px;">
-          <strong style="font-size:15px;">Tugas Berikutnya</strong>
-          <span class="muted-sm">${pendingTasks.length} aktif</span>
-        </div>
-
-        ${pendingTasks.length === 0
-          ? `<div class="card compact muted">Semua tugas selesai atau belum ada tugas.</div>`
-          : previewTasks}
       `;
     }
 
     function renderTasks() {
       if (db.tasks.length === 0) {
-        return `<div class="empty">Belum ada tugas.<br>Ketuk tombol + di kanan bawah untuk menambahkan.</div>`;
+        return `<div class="empty">Belum ada tugas.<br>Ketuk tombol + untuk menambah tugas baru.</div>`;
       }
-      const sorted = [...db.tasks].sort((a, b) => Number(a.isDone) - Number(b.isDone));
+
+      const sorted = [...db.tasks].sort((a, b) => {
+        if (Boolean(a.done) !== Boolean(b.done)) return a.done ? 1 : -1;
+        return priorityRank(a.priority) - priorityRank(b.priority);
+      });
+
       return sorted.map(t => `
-        <div class="card compact row">
-          <div class="row-left" onclick="toggleTask('${t.id}')" style="cursor:pointer;">
-            <div class="check-circle ${t.isDone ? 'checked' : ''}">
-              ${t.isDone ? '✓' : ''}
+        <div class="card compact ${t.done ? 'done' : ''}">
+          <div class="row">
+            <div class="row-left clickable" onclick="toggleTask('${t.id}')">
+              <div class="check ${t.done ? 'checked' : ''}">${t.done ? '✓' : ''}</div>
+              <div style="min-width:0;">
+                <div style="font-size:15px;font-weight:600;${t.done ? 'text-decoration:line-through;color:var(--muted);' : ''}">${escapeHtml(t.title)}</div>
+                <div class="habit-meta">
+                  ${priorityBadgeHtml(t.priority)}
+                  ${t.due ? `<span class="muted-sm">${escapeHtml(t.due)}</span>` : ''}
+                </div>
+              </div>
             </div>
-            <span class="${t.isDone ? 'line-through' : ''}" style="font-size:15px;">${escapeHtml(t.title)}</span>
+            <div class="card-actions">
+              <button class="edit-btn" onclick="openEditTask('${t.id}')" aria-label="Edit">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              </button>
+              <button class="del-btn" onclick="deleteTask('${t.id}')" aria-label="Hapus">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+              </button>
+            </div>
           </div>
-          <button class="del-btn" onclick="deleteTask('${t.id}')" aria-label="Hapus">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>
-          </button>
         </div>
       `).join('');
     }
@@ -884,105 +821,85 @@
     }
 
     function renderFinance() {
-      const { income, expense, total } = calcBalance();
-      const filtered = db.transactions.filter(tx => financeFilter === 'ALL' || tx.type === financeFilter);
+      const income = db.transactions.filter(x => x.type === 'income').reduce((a, b) => a + Number(b.amount || 0), 0);
+      const expense = db.transactions.filter(x => x.type === 'expense').reduce((a, b) => a + Number(b.amount || 0), 0);
+      const balance = income - expense;
+
+      const listHtml = db.transactions.length === 0
+        ? `<div class="empty">Belum ada transaksi.<br>Ketuk tombol + untuk mencatat pemasukan/pengeluaran.</div>`
+        : db.transactions.map(t => `
+          <div class="card compact">
+            <div class="row">
+              <div class="row-left">
+                <div class="icon-badge ${t.type === 'income' ? 'mint-bg' : 'danger-bg'}">
+                  ${t.type === 'income' ? '↓' : '↑'}
+                </div>
+                <div>
+                  <div style="font-size:15px;font-weight:600;">${escapeHtml(t.title)}</div>
+                  <div class="muted-sm">${escapeHtml(t.date || '')}</div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span style="font-weight:700;color:${t.type === 'income' ? 'var(--mint)' : 'var(--danger)'}">
+                  ${t.type === 'income' ? '+' : '-'}${formatRp(t.amount)}
+                </span>
+                <button class="del-btn" onclick="deleteTx('${t.id}')" aria-label="Hapus">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        `).join('');
 
       return `
         <div class="card">
-          <div class="muted-sm">Saldo Saat Ini</div>
-          <div class="hero-amount" style="margin:8px 0 14px;">${formatRupiah(total)}</div>
-          <div class="grid-2">
+          <div class="card-label">Saldo</div>
+          <div class="card-value ${balance < 0 ? 'danger' : 'mint'}">${formatRp(balance)}</div>
+          <div class="bento-grid" style="margin-top:14px;margin-bottom:0;">
             <div>
               <div class="muted-sm">Pemasukan</div>
-              <div class="mint" style="font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;">+${formatRupiah(income)}</div>
+              <div style="font-weight:700;color:var(--mint);">${formatRp(income)}</div>
             </div>
             <div>
               <div class="muted-sm">Pengeluaran</div>
-              <div class="coral" style="font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;">-${formatRupiah(expense)}</div>
+              <div style="font-weight:700;color:var(--danger);">${formatRp(expense)}</div>
             </div>
           </div>
         </div>
-
-        <div class="chips">
-          <button class="chip ${financeFilter === 'ALL' ? 'active' : ''}" onclick="financeFilter='ALL';render()">Semua</button>
-          <button class="chip ${financeFilter === 'EXPENSE' ? 'active' : ''}" onclick="financeFilter='EXPENSE';render()">Pengeluaran</button>
-          <button class="chip ${financeFilter === 'INCOME' ? 'active' : ''}" onclick="financeFilter='INCOME';render()">Pemasukan</button>
-        </div>
-
-        ${filtered.length === 0
-          ? `<div class="empty">Belum ada transaksi di kategori ini.</div>`
-          : filtered.map(tx => `
-            <div class="card compact row">
-              <div class="row-left">
-                <div class="icon-badge ${tx.type === 'INCOME' ? 'mint-bg' : 'coral'}">
-                  ${tx.type === 'INCOME' ? '↗' : '↙'}
-                </div>
-                <div style="min-width:0;">
-                  <div class="ellipsis" style="font-size:14px;font-weight:600;">${escapeHtml(tx.category)}</div>
-                  <div class="muted-sm">${escapeHtml(tx.note || tx.date)}</div>
-                </div>
-              </div>
-              <div style="display:flex;align-items:center;gap:6px;">
-                <span class="${tx.type === 'INCOME' ? 'mint' : 'coral'}" style="font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;">
-                  ${tx.type === 'INCOME' ? '+' : '-'}${formatRupiah(tx.amount)}
-                </span>
-                <button class="del-btn" onclick="deleteTx('${tx.id}')" aria-label="Hapus">×</button>
-              </div>
-            </div>
-          `).join('')}
+        <div class="section-title">Riwayat Transaksi</div>
+        ${listHtml}
       `;
     }
 
     function renderNotes() {
-      const q = noteSearch.trim().toLowerCase();
-      const filtered = db.notes.filter(n =>
-        !q || n.title.toLowerCase().includes(q) || (n.content || '').toLowerCase().includes(q)
-      );
-
-      return `
-        <div class="search-wrap">
-          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input class="search-box" type="search" placeholder="Cari catatan..." value="${escapeHtml(noteSearch)}" oninput="noteSearch=this.value;renderNotesListOnly()" />
-        </div>
-        <div id="notesList" style="display:flex;flex-direction:column;gap:12px;">
-          ${renderNotesItems(filtered)}
-        </div>
-      `;
-    }
-
-    function renderNotesListOnly() {
-      const q = noteSearch.trim().toLowerCase();
-      const filtered = db.notes.filter(n =>
-        !q || n.title.toLowerCase().includes(q) || (n.content || '').toLowerCase().includes(q)
-      );
-      const box = document.getElementById('notesList');
-      if (box) box.innerHTML = renderNotesItems(filtered);
-    }
-
-    function renderNotesItems(list) {
-      if (list.length === 0) return `<div class="empty">Belum ada catatan yang cocok.</div>`;
-      return list.map(n => `
+      if (db.notes.length === 0) {
+        return `<div class="empty">Belum ada catatan.<br>Ketuk tombol + untuk menulis catatan baru.</div>`;
+      }
+      return db.notes.map(n => `
         <div class="card compact">
-          <div class="row">
-            <strong style="font-size:15px;">${escapeHtml(n.title)}</strong>
+          <div class="row" style="align-items:flex-start;">
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:15px;font-weight:600;margin-bottom:4px;">${escapeHtml(n.title)}</div>
+              <div style="font-size:13px;color:var(--muted);white-space:pre-wrap;line-height:1.5;">${escapeHtml(n.body)}</div>
+            </div>
             <button class="del-btn" onclick="deleteNote('${n.id}')" aria-label="Hapus">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg>
             </button>
           </div>
-          ${n.content ? `<p class="note-preview">${escapeHtml(n.content)}</p>` : ''}
         </div>
       `).join('');
     }
 
-    // CRUD
+    /* Actions */
     function toggleTask(id) {
       const t = db.tasks.find(x => x.id === id);
-      if (t) { t.isDone = !t.isDone; saveData(); }
+      if (t) { t.done = !t.done; saveData(); }
     }
     function deleteTask(id) {
       db.tasks = db.tasks.filter(x => x.id !== id);
-      saveData();
+      saveData(); showToast('Tugas dihapus');
     }
+
     function toggleHabit(id) {
       const h = db.habits.find(x => x.id === id);
       if (!h) return;
@@ -1000,121 +917,187 @@
     }
     function deleteHabit(id) {
       db.habits = db.habits.filter(x => x.id !== id);
-      saveData();
-    }
-    function deleteTx(id) {
-      db.transactions = db.transactions.filter(x => x.id !== id);
-      saveData();
-    }
-    function deleteNote(id) {
-      db.notes = db.notes.filter(x => x.id !== id);
-      saveData();
+      saveData(); showToast('Habit dihapus');
     }
 
-    // Modals
+    function deleteTx(id) {
+      db.transactions = db.transactions.filter(x => x.id !== id);
+      saveData(); showToast('Transaksi dihapus');
+    }
+
+    function deleteNote(id) {
+      db.notes = db.notes.filter(x => x.id !== id);
+      saveData(); showToast('Catatan dihapus');
+    }
+
+    /* Modals */
     function openModal(html) {
-      document.getElementById('modalBox').innerHTML = html;
+      document.getElementById('modalBody').innerHTML = html;
       document.getElementById('modalBackdrop').classList.add('open');
     }
+
     function closeModal() {
       document.getElementById('modalBackdrop').classList.remove('open');
+      editingTaskId = null;
     }
 
     function openAddModal() {
-      if (currentTab === 'tasks') {
+      if (currentTab === 'tasks') openTaskModal();
+      else if (currentTab === 'habits') {
         openModal(`
-          <h2>Tambah Tugas</h2>
-          <input id="taskTitle" class="field" placeholder="Contoh: Bayar tagihan internet" autofocus />
-          <div class="modal-actions">
-            <button class="btn-text" onclick="closeModal()">Batal</button>
-            <button class="btn-primary" onclick="saveTask()">Simpan</button>
+          <h2>Tambah Habit</h2>
+          <div class="field">
+            <label>Nama Habit</label>
+            <input class="input" id="habitName" placeholder="Mis. Olahraga Pagi" />
           </div>
-        `);
-      } else if (currentTab === 'habits') {
-        openModal(`
-          <h2>Tambah Habit Harian</h2>
-          <input id="habitName" class="field" placeholder="Contoh: Olahraga 20 menit" autofocus />
           <div class="modal-actions">
-            <button class="btn-text" onclick="closeModal()">Batal</button>
-            <button class="btn-primary" onclick="saveHabit()">Simpan</button>
+            <button class="btn btn-secondary" onclick="closeModal()">Batal</button>
+            <button class="btn btn-primary" onclick="saveHabit()">Simpan</button>
           </div>
         `);
       } else if (currentTab === 'finance') {
         openModal(`
-          <h2>Catat Transaksi</h2>
-          <select id="txType" class="field">
-            <option value="EXPENSE">Pengeluaran (-)</option>
-            <option value="INCOME">Pemasukan (+)</option>
-          </select>
-          <input id="txAmount" class="field" type="number" inputmode="numeric" placeholder="Nominal (Rp)" />
-          <input id="txCategory" class="field" placeholder="Kategori (mis: Makanan, Gaji)" />
-          <input id="txNote" class="field" placeholder="Catatan singkat (opsional)" />
+          <h2>Tambah Transaksi</h2>
+          <div class="field">
+            <label>Jenis</label>
+            <select class="select" id="txType">
+              <option value="expense">Pengeluaran</option>
+              <option value="income">Pemasukan</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Keterangan</label>
+            <input class="input" id="txTitle" placeholder="Mis. Makan Siang" />
+          </div>
+          <div class="field">
+            <label>Nominal (Rp)</label>
+            <input class="input" id="txAmount" type="number" inputmode="numeric" placeholder="50000" />
+          </div>
           <div class="modal-actions">
-            <button class="btn-text" onclick="closeModal()">Batal</button>
-            <button class="btn-primary" onclick="saveTx()">Simpan</button>
+            <button class="btn btn-secondary" onclick="closeModal()">Batal</button>
+            <button class="btn btn-primary" onclick="saveTx()">Simpan</button>
           </div>
         `);
       } else if (currentTab === 'notes') {
         openModal(`
           <h2>Tambah Catatan</h2>
-          <input id="noteTitle" class="field" placeholder="Judul catatan" autofocus />
-          <textarea id="noteContent" class="field" placeholder="Tulis isi catatan di sini..."></textarea>
+          <div class="field">
+            <label>Judul</label>
+            <input class="input" id="noteTitle" placeholder="Judul catatan" />
+          </div>
+          <div class="field">
+            <label>Isi</label>
+            <textarea class="textarea" id="noteBody" placeholder="Tulis catatanmu di sini..."></textarea>
+          </div>
           <div class="modal-actions">
-            <button class="btn-text" onclick="closeModal()">Batal</button>
-            <button class="btn-primary" onclick="saveNote()">Simpan</button>
+            <button class="btn btn-secondary" onclick="closeModal()">Batal</button>
+            <button class="btn btn-primary" onclick="saveNote()">Simpan</button>
           </div>
         `);
       }
     }
 
+    function openTaskModal(task = null) {
+      const isEdit = Boolean(task);
+      editingTaskId = isEdit ? task.id : null;
+      const prio = (task && task.priority) ? task.priority : 'medium';
+      openModal(`
+        <h2>${isEdit ? 'Edit Tugas' : 'Tambah Tugas'}</h2>
+        <div class="field">
+          <label>Judul Tugas</label>
+          <input class="input" id="taskTitle" placeholder="Mis. Kirim laporan bulanan" value="${isEdit ? escapeHtml(task.title) : ''}" />
+        </div>
+        <div class="field">
+          <label>Prioritas</label>
+          <select class="select" id="taskPriority">
+            <option value="high" ${prio === 'high' ? 'selected' : ''}>Tinggi</option>
+            <option value="medium" ${prio === 'medium' ? 'selected' : ''}>Sedang</option>
+            <option value="low" ${prio === 'low' ? 'selected' : ''}>Rendah</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Tenggat (opsional)</label>
+          <input class="input" id="taskDue" placeholder="Mis. Besok, 14:00" value="${isEdit && task.due ? escapeHtml(task.due) : ''}" />
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" onclick="closeModal()">Batal</button>
+          <button class="btn btn-primary" onclick="saveTask()">${isEdit ? 'Perbarui' : 'Simpan'}</button>
+        </div>
+      `);
+    }
+
+    function openEditTask(id) {
+      const t = db.tasks.find(x => x.id === id);
+      if (t) openTaskModal(t);
+    }
+
     function saveTask() {
       const title = document.getElementById('taskTitle').value.trim();
       if (!title) return;
-      db.tasks.unshift({ id: Date.now().toString(), title, isDone: false });
-      closeModal(); saveData(); showToast('Tugas ditambahkan');
+      const priority = document.getElementById('taskPriority').value || 'medium';
+      const due = document.getElementById('taskDue').value.trim();
+
+      if (editingTaskId) {
+        const t = db.tasks.find(x => x.id === editingTaskId);
+        if (t) {
+          t.title = title;
+          t.priority = priority;
+          t.due = due;
+        }
+        closeModal(); saveData(); showToast('Tugas diperbarui');
+      } else {
+        db.tasks.unshift({ id: Date.now().toString(), title, priority, due, done: false });
+        closeModal(); saveData(); showToast('Tugas ditambahkan');
+      }
     }
+
     function saveHabit() {
       const name = document.getElementById('habitName').value.trim();
       if (!name) return;
       db.habits.unshift({ id: Date.now().toString(), name, lastDoneDate: '', history: [] });
       closeModal(); saveData(); showToast('Habit ditambahkan');
     }
+
     function saveTx() {
       const type = document.getElementById('txType').value;
+      const title = document.getElementById('txTitle').value.trim();
       const amount = Number(document.getElementById('txAmount').value);
-      const category = document.getElementById('txCategory').value.trim() || 'Umum';
-      const note = document.getElementById('txNote').value.trim();
-      if (!amount || amount <= 0) return;
-      db.transactions.unshift({ id: Date.now().toString(), type, amount, category, note, date: todayKey() });
-      closeModal(); saveData(); showToast('Transaksi tersimpan');
+      if (!title || !amount) return;
+      db.transactions.unshift({ id: Date.now().toString(), type, title, amount, date: todayKey() });
+      closeModal(); saveData(); showToast('Transaksi dicatat');
     }
+
     function saveNote() {
       const title = document.getElementById('noteTitle').value.trim();
-      const content = document.getElementById('noteContent').value.trim();
-      if (!title) return;
-      db.notes.unshift({ id: Date.now().toString(), title, content, date: todayKey() });
+      const body = document.getElementById('noteBody').value.trim();
+      if (!title && !body) return;
+      db.notes.unshift({ id: Date.now().toString(), title: title || 'Catatan', body });
       closeModal(); saveData(); showToast('Catatan disimpan');
     }
 
-    // Export / Import JSON
-    function exportBackup() {
+    /* Export & Import */
+    function exportData() {
       const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `lifemanager-backup-${todayKey()}.json`;
+      a.download = `life-manager-backup-${todayKey()}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('Backup JSON diunduh');
+      showToast('Backup diunduh');
     }
 
-    function importBackup(event) {
-      const file = event.target.files[0];
+    function triggerImport() {
+      document.getElementById('importFile').click();
+    }
+
+    function importData(e) {
+      const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (e) => {
+      reader.onload = () => {
         try {
-          const parsed = JSON.parse(e.target.result);
+          const parsed = JSON.parse(reader.result);
           db = {
             tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
             habits: Array.isArray(parsed.habits) ? parsed.habits : [],
@@ -1122,21 +1105,20 @@
             notes: Array.isArray(parsed.notes) ? parsed.notes : []
           };
           saveData();
-          showToast('Backup berhasil dipulihkan');
-        } catch {
-          showToast('File JSON tidak valid');
+          showToast('Data berhasil di-import');
+        } catch (err) {
+          showToast('File tidak valid');
         }
       };
       reader.readAsText(file);
-      event.target.value = '';
+      e.target.value = '';
     }
 
-    // Register Service Worker for Offline Support
+    /* Init */
+    switchTab('home');
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      navigator.serviceWorker.register('sw.js').catch(() => {});
     }
-
-    render();
   </script>
 </body>
 </html>
